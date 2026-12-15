@@ -40,6 +40,7 @@ services:
       DB_USER: ${DB_USER:?Falta DB_USER en .env}
       DB_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70.0"
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
     volumes:
       - type: bind
         source: ./wallet

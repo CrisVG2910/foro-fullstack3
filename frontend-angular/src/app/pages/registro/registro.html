@@ -5,6 +5,14 @@
       <h1 id="registro-title">Crear cuenta</h1>
       <p class="text-secondary mb-4">Completa tus datos para empezar a publicar y comentar.</p>
       @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+
+      @if (cuentaCreada()) {
+        <div class="alert alert-success" role="status">
+          Cuenta creada correctamente en Oracle Cloud.
+          Ya puedes <a routerLink="/login">iniciar sesión</a>.
+        </div>
+      }
+
       <form [formGroup]="form" (ngSubmit)="registrar()" novalidate>
         <div class="row g-3">
           <div class="col-12">
@@ -72,7 +80,14 @@
             <div class="invalid-feedback">Debes marcar esta opción.</div>
           }
         </div>
-        <button class="btn btn-primary w-100 py-2" type="submit">Crear cuenta</button>
+
+        <button
+          class="btn btn-primary w-100 py-2"
+          type="submit"
+          [disabled]="procesando() || cuentaCreada()">
+          {{ procesando() ? 'Registrando...' : 'Crear cuenta' }}
+        </button>
+
       </form>
       <p class="text-center small mt-4 mb-0">¿Ya tienes una cuenta? <a routerLink="/login">Inicia sesión</a></p>
     </section>

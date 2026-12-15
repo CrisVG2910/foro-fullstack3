@@ -19,7 +19,7 @@
             @if (auth.esAdmin()) {
               <a class="nav-link" routerLink="/admin" routerLinkActive="active" (click)="cerrarMenu()">Administración</a>
             }
-            <span class="small text-secondary mx-lg-2">Hola, {{ usuario.nombre }}</span>
+            <span class="small text-secondary mx-lg-2">Hola, {{ usuario.email }}</span>
             <button class="btn btn-outline-primary" type="button" (click)="salir()">Cerrar sesión</button>
           } @else {
             <a class="btn btn-outline-primary" routerLink="/login" (click)="cerrarMenu()">Iniciar sesión</a>
@@ -31,7 +31,7 @@
   </nav>
 </header>
 <main class="container py-4 py-lg-5">
-  <div class="small text-secondary mb-3">Modo demostración — Angular funciona independientemente de Oracle y Spring Boot.</div>
+  <div class="small text-secondary mb-3">Integración en desarrollo: categorías desde Oracle Cloud. Las demás funciones continúan temporalmente en modo demostración.</div>
   <router-outlet></router-outlet>
 </main>
 <footer class="site-footer mt-5">

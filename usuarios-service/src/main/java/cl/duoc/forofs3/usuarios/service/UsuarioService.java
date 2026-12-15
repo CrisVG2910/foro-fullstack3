@@ -106,4 +106,47 @@ public class UsuarioService {
 
         repository.deleteById(id);
     }
+
+
+    public UsuarioResponse obtenerMiPerfil(String emailAutenticado) {
+        Usuario usuario = repository
+            .findByEmailIgnoreCase(emailAutenticado)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Usuario no encontrado"
+            ));
+
+        return convertir(usuario);
+    }
+
+    @Transactional
+    public UsuarioResponse actualizarMiPerfil(
+            String emailAutenticado,
+            UsuarioActualizarRequest request) {
+
+        Usuario usuario = repository
+            .findByEmailIgnoreCase(emailAutenticado)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Usuario no encontrado"
+            ));
+
+        String nuevoEmail = request.email()
+            .trim()
+            .toLowerCase(Locale.ROOT);
+
+        if (!usuario.getEmail().equalsIgnoreCase(nuevoEmail)
+                && repository.existsByEmailIgnoreCase(nuevoEmail)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "El correo ya está registrado"
+            );
+        }
+
+        usuario.setNombre(request.nombre().trim());
+        usuario.setEmail(nuevoEmail);
+
+        return convertir(repository.save(usuario));
+    }
+
 }

@@ -1,16 +1,26 @@
+
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { DemoAuthService } from '../services/demo-auth.service';
+import { SesionService } from '../services/sesion.service';
 
-// Solo control de navegación de la demo. No sustituye autorización del backend.
 export const requiereSesion: CanActivateFn = () => {
-  const auth = inject(DemoAuthService);
-  return auth.usuarioActual() ? true : inject(Router).createUrlTree(['/login']);
+  const sesion = inject(SesionService);
+  const router = inject(Router);
+
+  return sesion.usuarioActual()
+    ? true
+    : router.createUrlTree(['/login']);
 };
 
 export const requiereAdmin: CanActivateFn = () => {
-  const auth = inject(DemoAuthService);
+  const sesion = inject(SesionService);
   const router = inject(Router);
-  if (!auth.usuarioActual()) return router.createUrlTree(['/login']);
-  return auth.esAdmin() ? true : router.createUrlTree(['/']);
+
+  if (!sesion.usuarioActual()) {
+    return router.createUrlTree(['/login']);
+  }
+
+  return sesion.esAdmin()
+    ? true
+    : router.createUrlTree(['/']);
 };
