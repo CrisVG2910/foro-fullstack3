@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { DemoAuthService } from './core/services/demo-auth.service';
-
+import { SesionService } from './core/services/sesion.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -9,7 +8,7 @@ import { DemoAuthService } from './core/services/demo-auth.service';
   styleUrl: './app.scss'
 })
 export class App {
-  readonly auth = inject(DemoAuthService);
+  readonly auth = inject(SesionService);
   private readonly router = inject(Router);
   readonly menuAbierto = signal(false);
 

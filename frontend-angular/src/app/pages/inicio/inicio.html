@@ -16,22 +16,57 @@
       <h2 id="categorias-titulo" class="fw-bold h3 mb-1">Explora las categorías</h2>
       <p class="text-secondary mb-0">Encuentra conversaciones sobre tus intereses.</p>
     </div>
-    <span class="badge text-bg-light border">{{ foro.totalTemasVisibles() }} temas disponibles</span>
+    <span class="badge text-bg-light border">{{ categorias().length }} categorías en Oracle</span>
   </div>
   <div class="row g-4">
-    @for (categoria of foro.categorias(); track categoria.id) {
-      <div class="col-12 col-md-6 col-xl-4">
-        <article class="content-card">
-          <div class="fs-1 mb-3" aria-hidden="true">{{ categoria.icono }}</div>
-          <h3 class="h5 fw-bold">{{ categoria.nombre }}</h3>
-          <p class="text-secondary">{{ categoria.descripcion }}</p>
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <a [routerLink]="['/temas']" [queryParams]="{ categoria: categoria.id }" class="btn btn-outline-primary">Ver publicaciones</a>
-            <small class="text-secondary">{{ foro.cantidadTemasPorCategoria(categoria.id) }} temas</small>
+
+    @if (cargandoCategorias()) {
+      <div class="alert alert-info">
+        Cargando categorías desde Oracle Cloud...
+      </div>
+    } @else if (errorCategorias()) {
+      <div class="alert alert-danger" role="alert">
+        {{ errorCategorias() }}
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger ms-2"
+          (click)="cargarCategorias()">
+          Reintentar
+        </button>
+      </div>
+    } @else {
+      <div class="row g-4">
+        @for (categoria of categorias(); track categoria.id) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <article class="content-card">
+              <div class="fs-1 mb-3" aria-hidden="true">
+                {{ iconoCategoria(categoria.nombre) }}
+              </div>
+
+              <h3 class="h5 fw-bold">
+                {{ categoria.nombre }}
+              </h3>
+
+              <p class="text-secondary">
+                {{ categoria.descripcion }}
+              </p>
+
+              <a
+                routerLink="/temas"
+                [queryParams]="{ categoria: categoria.id }"
+                class="btn btn-outline-primary">
+                Ver publicaciones
+              </a>
+            </article>
           </div>
-        </article>
+        } @empty {
+          <div class="alert alert-secondary">
+            No existen categorías registradas.
+          </div>
+        }
       </div>
     }
+
   </div>
 </section>
 

@@ -130,23 +130,41 @@ public class SecurityConfig {
                     SessionCreationPolicy.STATELESS
                 )
             )
+
             .authorizeHttpRequests(auth -> auth
+
+                // Login y registro públicos
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login",
                     "/api/usuarios"
                 ).permitAll()
 
+                // Endpoints de diagnóstico
                 .requestMatchers("/api/estado/**")
                 .permitAll()
 
+                // El usuario puede consultar y editar su propio perfil
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/usuarios/me"
+                ).authenticated()
+
+                .requestMatchers(
+                    HttpMethod.PUT,
+                    "/api/usuarios/me"
+                ).authenticated()
+
+                // Administración de usuarios
                 .requestMatchers(
                     "/api/usuarios",
                     "/api/usuarios/**"
                 ).hasRole("ADMIN")
 
+                // SIEMPRE debe ser la última regla
                 .anyRequest().authenticated()
             )
+
             .oauth2ResourceServer(oauth2 -> oauth2
                 .jwt(jwt -> jwt
                     .jwtAuthenticationConverter(converter)
