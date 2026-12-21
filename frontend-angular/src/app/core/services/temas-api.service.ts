@@ -39,4 +39,26 @@ export class TemasApiService {
       `/api/temas/${temaId}/comentarios`
     );
   }
+
+
+  crear(
+    datos: {
+      titulo: string;
+      contenido: string;
+      categoriaId: number;
+      usuarioId: number;
+    },
+    token: string
+  ): Observable<TemaApi> {
+    return this.http.post<TemaApi>(
+      '/api/temas',
+      datos,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+  }
+
 }
